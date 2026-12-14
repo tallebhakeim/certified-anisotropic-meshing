@@ -11,7 +11,7 @@ upper bound. The exact resistance of the model lies between the two numbers, wha
 of the cells.
 
 ## Citation
-Archived on Zenodo: concept DOI https://doi.org/10.5281/zenodo.24117327 (all versions); version 1.0.0: https://doi.org/10.5281/zenodo.24117328. Version 1.1.0 adds the reference study requested in review (P2 bounds, Sect. 3.3).
+Archived on Zenodo: concept DOI https://doi.org/10.5281/zenodo.24117327 (all versions); version 1.0.0: https://doi.org/10.5281/zenodo.24117328. Version 1.1.0 (https://doi.org/10.5281/zenodo.25182198) adds the reference study requested in review (P2 bounds, Sect. 3.3).
 
 ## Requirements
 Python 3.10+, NumPy, SciPy, Matplotlib (`pip install -r requirements.txt`).
