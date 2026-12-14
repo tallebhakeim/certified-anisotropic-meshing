@@ -11,7 +11,7 @@ upper bound. The exact resistance of the model lies between the two numbers, wha
 of the cells.
 
 ## Citation
-Archived on Zenodo: concept DOI https://doi.org/10.5281/zenodo.24117327 (all versions); version 1.0.0: https://doi.org/10.5281/zenodo.24117328.
+Archived on Zenodo: concept DOI https://doi.org/10.5281/zenodo.24117327 (all versions); version 1.0.0: https://doi.org/10.5281/zenodo.24117328. Version 1.1.0 adds the reference study requested in review (P2 bounds, Sect. 3.3).
 
 ## Requirements
 Python 3.10+, NumPy, SciPy, Matplotlib (`pip install -r requirements.txt`).
@@ -20,15 +20,20 @@ Python 3.10+, NumPy, SciPy, Matplotlib (`pip install -r requirements.txt`).
 | Command | Produces | Time |
 |---|---|---|
 | `python3 step_example.py` | `jce_step.json`: step conductor checked by hand (Table 1, Fig. 2) | a few seconds |
-| `python3 jce_contact.py` | `jce_contact.json`: contact resistance on a thin film (Tables 4 to 6, Figs. 5 and 6) | about 1 min |
+| `python3 jce_contact.py` | `jce_contact.json`: contact resistance on a thin film (Tables 4 to 6, Figs. 5 and 7) | about 1 min |
 | `python3 jce_numbers.py` | `jce_numbers.json`: potential drop across the sheet of the three-layer stack (Sect. 4.2) | < 1 min |
-| `python3 jce_brackets.py` | `jce_brackets.json`: bounds of the stack in 3D (Table 7, Fig. 9) | about 25 min (`--quick` skips the largest mesh) |
+| `python3 jce_brackets.py` | `jce_brackets.json`: bounds of the stack in 3D (Table 7, Fig. 10) | about 25 min (`--quick` skips the largest mesh) |
+| `python3 jce_reference.py` | `jce_reference.json` and `figures/Fig10.{pdf,eps}`: guaranteed P2 reference intervals and actual error of each P1 bound (Sect. 3.3, Fig. 6 of the article); three-point extrapolation of the 3D bounds (Sect. 5) | about 20 s |
 | `python3 make_figures.py` | `figures/Fig1-9.{pdf,eps}` and `jce_aspect.json` (Table 2) | a few minutes |
+
+Run `jce_reference.py` after the first four commands. The file names Fig1 to Fig10 are those of the scripts; in the article, Fig10 is Fig. 6 and Fig6 to Fig9 are Figs. 7 to 10.
 
 The JSON files of the published run are included.
 
 ## Files
 - `bounds2d.py`: the two bounds in 2D (structured grid, P1 potential, P1 stream function). About 80 lines.
+- `bounds2d_p2.py`: the same two bounds with quadratic (P2) elements, used as a guaranteed reference.
+- `jce_reference.py`: reference intervals, separate convergence of the two bounds (Sect. 3.3).
 - `step_example.py`: step conductor, bounds 1.5 and 2 by hand, computed intervals.
 - `tlm_contact.py`, `jce_contact.py`: contact on a thin film with a 1 nm interfacial layer; comparison with the
   one-dimensional transfer-length formula; refinement sequences G and E.
